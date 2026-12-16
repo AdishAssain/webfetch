@@ -1,11 +1,11 @@
 import io
 
 import pandas as pd
-from selectolax.parser import HTMLParser
+from selectolax.lexbor import LexborHTMLParser
 
 
 def clean_text(html: str) -> str:
-    tree = HTMLParser(html)
+    tree = LexborHTMLParser(html)
     for tag in tree.css("script, style, noscript, template, svg"):
         tag.decompose()
     node = tree.body or tree.root
